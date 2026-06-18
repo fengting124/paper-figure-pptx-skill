@@ -10,6 +10,10 @@ Specialize in rebuilding academic paper figures and technical diagrams as editab
 ## Non-Negotiable Requirements
 
 - Use PptxGenJS by default. If PptxGenJS is unavailable and cannot be installed, use another available PPTX generation library such as python-pptx, but keep the same editability and validation requirements.
+- Do not assume required tools are already installed. Check for required command-line tools before relying on them.
+- Do not automatically download or install system-level software such as LibreOffice, Node.js, Poppler, ImageMagick, or PowerPoint-related tooling unless the user explicitly asks for installation or grants permission in the current task.
+- If a required tool is missing and installation was not explicitly requested, report the missing tool, explain the affected output or validation step, and continue with the best available fallback without falsely claiming full validation.
+- Installing npm packages is allowed only when the task requires them and network/package installation is available; prefer reusing existing local dependencies when possible.
 - Recreate all readable text as editable PowerPoint text boxes. Preserve wording, line breaks, font weight, approximate size, alignment, and color.
 - Recreate simple geometry as native PowerPoint shapes: boxes, rounded rectangles, circles, lines, arrows, separators, brackets, callouts, legends, and panel labels.
 - Do not insert the entire source image as a flat slide background. Use the source image only as a temporary visual reference during reconstruction.
@@ -239,6 +243,28 @@ pdftoppm -png -r 200 "<output_dir>\libreoffice_render\<name>.pdf" "<output_dir>\
 ```
 
 If LibreOffice rendering fails, do not claim true PPTX render validation succeeded. Keep `render_validation_status = "script-export-only"`, paste the exact LibreOffice error in `validation_report.md`, and keep all script-generated PDF/PNG files labeled as previews.
+
+## Tool Availability Policy
+
+Before generating outputs, check whether the needed tools are available for the selected workflow.
+
+Required checks for the default workflow:
+
+```powershell
+node --version
+npm --version
+& "C:\Program Files\LibreOffice\program\soffice.exe" --version
+pdftoppm -h
+```
+
+Use these results as follows:
+
+- If Node.js is missing, do not run a PptxGenJS script. Use another available PPTX library only if it can meet the same output requirements, otherwise report the blocker.
+- If PptxGenJS is missing, first look for reusable local `node_modules`. If none is available, install it only when npm installation is acceptable in the task context; otherwise use a fallback library or report the limitation.
+- If LibreOffice is missing, generate the PPTX if possible, but set `render_validation_status = "script-export-only"` and clearly state that true PPTX render validation could not be performed.
+- If `pdftoppm` is missing, keep the LibreOffice-rendered PDF and use another available PDF-to-PNG method if possible. If no renderer is available, skip PNG comparison and report the missing conversion tool.
+- If network access or administrator permission is required for installation, stop before installing and state exactly what permission is needed.
+- Never use random third-party download sites for required tooling. Prefer official package managers or official project download pages.
 
 ## Workflow
 

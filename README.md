@@ -44,6 +44,8 @@ If your path differs, copy `config.example.json` to `config.local.json` in your 
 
 ## Tooling Setup
 
+The skill does not automatically download system tools just because it is invoked. Install the tools below before use, or ask Codex explicitly to install/check them in your environment.
+
 For normal use, install these required tools:
 
 - LibreOffice, used to render PPTX files into validated PDFs.
@@ -89,6 +91,8 @@ pdftoppm -h
 ```
 
 If `pdftoppm` is unavailable, the skill can still generate PPTX and LibreOffice PDF outputs, but it cannot complete the preferred LibreOffice-rendered PNG comparison workflow until a PDF-to-PNG renderer is available.
+
+When a required tool is missing, Codex should report the missing dependency and the affected output step instead of claiming full LibreOffice-rendered validation. System-level software such as LibreOffice, Node.js, Poppler, or ImageMagick should not be installed automatically unless you explicitly request installation or grant permission for that task.
 
 ## Installation
 
