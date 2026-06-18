@@ -20,6 +20,11 @@ assets/
 output/
 libreoffice_render/
 
+# Documentation images intentionally included in the repository
+!docs/
+!docs/assets/
+!docs/assets/*.png
+
 # Node / Python caches
 node_modules/
 __pycache__/
@@ -31,4 +36,3 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
-

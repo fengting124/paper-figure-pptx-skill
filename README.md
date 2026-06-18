@@ -11,6 +11,12 @@ This Codex skill is designed for hybrid reconstruction:
 
 The skill is especially useful for rebuilding paper figures where exact visual alignment matters but full vector editability would create inaccurate icons or broken layout.
 
+## Effect Comparison
+
+The example below shows the source figure on the left and the LibreOffice-rendered PPTX reconstruction on the right. This is the validation target used by the skill; script-export previews are not treated as final evidence.
+
+![Effect comparison showing source figure and LibreOffice-rendered PPTX reconstruction](docs/assets/effect-comparison.png)
+
 ## Features
 
 - Pixel-perfect hybrid reconstruction mode for image-to-PPTX work.
@@ -125,4 +131,3 @@ Do not commit generated user artifacts such as:
 ## License
 
 MIT. See `LICENSE`.
-
