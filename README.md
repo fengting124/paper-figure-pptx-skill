@@ -4,6 +4,8 @@ Reconstruct academic paper figures, screenshots, and technical diagrams into vis
 
 This is a Codex skill, not a standalone CLI. After installing the required tools and copying the skill into the Codex skills directory, users can invoke `$paper-figure-pptx` to reconstruct figures with editable text, native PowerPoint geometry, local raster crops for complex visuals, and LibreOffice-rendered validation artifacts.
 
+![paper-figure-pptx-skill hero](docs/assets/hero.png)
+
 ## Quick Start
 
 Use this path when you just want to install the skill and try it quickly.
@@ -91,6 +93,12 @@ A successful reconstruction should produce:
 The example below shows the source figure on the left and the LibreOffice-rendered PPTX reconstruction on the right. The skill treats the LibreOffice-rendered output as the validation target; script-export previews are debugging aids only.
 
 ![Effect comparison showing source figure and LibreOffice-rendered PPTX reconstruction](docs/assets/effect-comparison.png)
+
+## Workflow Overview
+
+The workflow starts from a reference figure, uses Codex skill rules to drive hybrid reconstruction, validates the generated PPTX through LibreOffice-rendered output, and exports editable deliverables with comparison artifacts.
+
+![paper-figure-pptx-skill workflow overview](docs/assets/workflow-overview.png)
 
 ## How It Works
 
@@ -281,6 +289,8 @@ The validator checks that:
 |-- docs/
 |   `-- assets/
 |       `-- effect-comparison.png
+|       `-- hero.png
+|       `-- workflow-overview.png
 |-- config.example.json
 |-- package.json
 |-- package-lock.json
