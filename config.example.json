@@ -1,0 +1,20 @@
+{
+  "renderers": {
+    "libreoffice": {
+      "soffice_path": "C:\\Program Files\\LibreOffice\\program\\soffice.exe",
+      "required_for_validation": true
+    },
+    "poppler": {
+      "pdftoppm_path": "pdftoppm"
+    }
+  },
+  "validation": {
+    "default_renderer": "libreoffice",
+    "render_validation_status_on_success": "libreoffice-rendered",
+    "comparison_source": "libreoffice-rendered-png",
+    "script_exports_are_previews": true,
+    "powerpoint_com_allowed": false,
+    "correction_passes_minimum": 2
+  }
+}
+

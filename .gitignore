@@ -1,0 +1,34 @@
+# Local configuration
+config.local.json
+
+# Generated reconstruction outputs
+*.pptx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.svg
+validation_report.md
+icon_manifest.json
+side_by_side_comparison.*
+diff_image.*
+source_generation_script.js
+assets/
+output/
+libreoffice_render/
+
+# Node / Python caches
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

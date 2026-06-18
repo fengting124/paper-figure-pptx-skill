@@ -1,0 +1,128 @@
+# Paper Figure PPTX Skill
+
+Reconstruct academic paper figures, screenshots, and technical diagrams into visually faithful PowerPoint slides.
+
+This Codex skill is designed for hybrid reconstruction:
+
+- readable text becomes editable PowerPoint text boxes;
+- simple geometry becomes native PowerPoint shapes;
+- complex icons, photos, thumbnails, dense plots, and visual details become local raster crops;
+- generated PPTX files are validated against LibreOffice-rendered output, not script-only previews.
+
+The skill is especially useful for rebuilding paper figures where exact visual alignment matters but full vector editability would create inaccurate icons or broken layout.
+
+## Features
+
+- Pixel-perfect hybrid reconstruction mode for image-to-PPTX work.
+- Optional semantic icon replacement mode when exact icon replication is not required.
+- Fixed-coordinate text layout rules for Chinese and English academic figures.
+- Native shape reconstruction for boxes, dividers, arrows, connectors, and panel frames.
+- Local raster crop rules that prevent missing icon edges, clipped antialiasing, and shrunken icons.
+- LibreOffice headless render validation workflow.
+- Required validation report with editable elements, native shapes, crops, known differences, and correction passes.
+
+## Requirements
+
+- Codex with local skills support.
+- Node.js when the generated workflow uses PptxGenJS.
+- LibreOffice for true PPTX render validation.
+- A PDF-to-PNG renderer such as Poppler `pdftoppm` for converting LibreOffice PDFs to PNGs.
+
+On Windows, the default LibreOffice path used by the skill is:
+
+```text
+C:\Program Files\LibreOffice\program\soffice.exe
+```
+
+If your path differs, copy `config.example.json` to `config.local.json` in your local skill folder and adjust the path. Keep `config.local.json` out of version control.
+
+## Installation
+
+Clone this repository:
+
+```powershell
+git clone https://github.com/fengting124/paper-figure-pptx-skill.git
+```
+
+Copy or symlink the folder into your Codex skills directory:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
+Copy-Item -Recurse -Force ".\paper-figure-pptx-skill" "$env:USERPROFILE\.codex\skills\paper-figure-pptx"
+```
+
+Restart Codex if the skill does not appear immediately in `/skills`.
+
+## Usage
+
+Ask Codex to use the skill with a reference image:
+
+```text
+Use $paper-figure-pptx.
+
+Reconstruct this academic paper figure as an editable PowerPoint slide.
+Use pixel-perfect hybrid reconstruction.
+Export PPTX, LibreOffice-rendered PDF/PNG, side-by-side comparison, diff image, source script, and validation_report.md.
+```
+
+For cleaner redesigned icons instead of exact icon replication:
+
+```text
+Use $paper-figure-pptx.
+
+Use semantic icon replacement mode.
+Exact icon replication is not required; make the icons visually unified.
+```
+
+## Validation
+
+Run the local validator:
+
+```powershell
+python scripts/validate_skill.py .
+```
+
+The validator checks that:
+
+- `SKILL.md` exists;
+- the YAML frontmatter contains `name` and `description`;
+- the skill name is valid lowercase hyphen-case;
+- the skill body is non-empty;
+- optional `agents/openai.yaml` has basic interface metadata.
+
+## Repository Layout
+
+```text
+.
+|-- SKILL.md
+|-- agents/
+|   `-- openai.yaml
+|-- scripts/
+|   `-- validate_skill.py
+|-- examples/
+|   `-- prompts.md
+|-- config.example.json
+|-- README.md
+|-- LICENSE
+|-- CONTRIBUTING.md
+|-- CODE_OF_CONDUCT.md
+|-- SECURITY.md
+|-- CHANGELOG.md
+`-- .github/workflows/validate.yml
+```
+
+## What Not To Commit
+
+Do not commit generated user artifacts such as:
+
+- reconstructed PPTX/PDF/PNG outputs;
+- source reference images;
+- local crop assets from private projects;
+- `validation_report.md` from private figures;
+- `config.local.json`;
+- temporary render folders such as `libreoffice_render/`.
+
+## License
+
+MIT. See `LICENSE`.
+
