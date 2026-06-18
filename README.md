@@ -50,26 +50,24 @@ For normal use, install these required tools:
 
 - LibreOffice, used to render PPTX files into validated PDFs.
 - Node.js, used to run generated reconstruction scripts.
-- PptxGenJS, used by default to generate editable PowerPoint files.
+- Project Node dependencies, including PptxGenJS, `sharp`, and `pdfkit`.
 
 On Windows, a minimal setup is:
 
 ```powershell
 winget install -e --id TheDocumentFoundation.LibreOffice
 winget install -e --id OpenJS.NodeJS.LTS
-npm install pptxgenjs
+npm install
 ```
 
-For full render validation and image comparison, install these recommended tools and packages:
+For full render validation and image comparison, install this recommended external tool:
 
 - Poppler `pdftoppm`, used to convert LibreOffice-rendered PDFs into PNGs.
-- `sharp`, used for image crops, PNG generation, comparison images, and diff images.
-- `pdfkit`, used when a script-preview PDF is useful.
 
-Install the Node packages with:
+The Node packages are declared in `package.json` and installed with:
 
 ```powershell
-npm install pptxgenjs sharp pdfkit
+npm install
 ```
 
 If semantic icon replacement mode is used, additional local icon packages may be installed:
@@ -84,10 +82,25 @@ npm install @iconify-json/heroicons
 Check the local environment with:
 
 ```powershell
-node --version
-npm --version
-& "C:\Program Files\LibreOffice\program\soffice.exe" --version
-pdftoppm -h
+python scripts/check_environment.py
+```
+
+For CI or repository validation without system tools:
+
+```powershell
+npm run check
+```
+
+For full local validation including LibreOffice and `pdftoppm`:
+
+```powershell
+npm run check:full
+```
+
+For strict validation that treats optional warnings as failures:
+
+```powershell
+npm run check:strict
 ```
 
 If `pdftoppm` is unavailable, the skill can still generate PPTX and LibreOffice PDF outputs, but it cannot complete the preferred LibreOffice-rendered PNG comparison workflow until a PDF-to-PNG renderer is available.
@@ -147,6 +160,8 @@ The validator checks that:
 - the skill name is valid lowercase hyphen-case;
 - the skill body is non-empty;
 - optional `agents/openai.yaml` has basic interface metadata.
+- `package.json` declares the required Node dependencies;
+- `scripts/check_environment.py` exists.
 
 ## Repository Layout
 
@@ -156,10 +171,13 @@ The validator checks that:
 |-- agents/
 |   `-- openai.yaml
 |-- scripts/
+|   |-- check_environment.py
 |   `-- validate_skill.py
 |-- examples/
 |   `-- prompts.md
 |-- config.example.json
+|-- package.json
+|-- package-lock.json
 |-- README.md
 |-- LICENSE
 |-- CONTRIBUTING.md

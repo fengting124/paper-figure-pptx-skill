@@ -1,0 +1,38 @@
+{
+  "name": "paper-figure-pptx-skill",
+  "version": "0.1.0",
+  "description": "Codex skill for reconstructing academic paper figures into editable, LibreOffice-validated PPTX slides.",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fengting124/paper-figure-pptx-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fengting124/paper-figure-pptx-skill/issues"
+  },
+  "homepage": "https://github.com/fengting124/paper-figure-pptx-skill#readme",
+  "keywords": [
+    "codex-skill",
+    "pptx",
+    "powerpoint",
+    "academic-figures",
+    "libreoffice",
+    "image-reconstruction"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "python scripts/validate_skill.py .",
+    "check": "python scripts/check_environment.py --skip-system-tools",
+    "check:full": "python scripts/check_environment.py",
+    "check:strict": "python scripts/check_environment.py --strict"
+  },
+  "dependencies": {
+    "pdfkit": "^0.19.1",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.35.1"
+  }
+}
+

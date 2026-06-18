@@ -248,7 +248,19 @@ If LibreOffice rendering fails, do not claim true PPTX render validation succeed
 
 Before generating outputs, check whether the needed tools are available for the selected workflow.
 
-Required checks for the default workflow:
+If the skill repository includes `scripts/check_environment.py`, prefer running it before generating outputs:
+
+```powershell
+python scripts/check_environment.py
+```
+
+When using the open-source repository, install declared Node dependencies with:
+
+```powershell
+npm install
+```
+
+Manual checks for the default workflow:
 
 ```powershell
 node --version

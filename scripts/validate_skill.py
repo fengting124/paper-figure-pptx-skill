@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -82,6 +83,29 @@ def validate_skill(root: Path) -> None:
     if not license_file.is_file():
         fail("LICENSE is missing")
 
+    check_environment = root / "scripts" / "check_environment.py"
+    if not check_environment.is_file():
+        fail("scripts/check_environment.py is missing")
+
+    package_json = root / "package.json"
+    if not package_json.is_file():
+        fail("package.json is missing")
+
+    try:
+        package_data = json.loads(package_json.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        fail(f"package.json is not valid JSON: {exc}")
+
+    dependencies = package_data.get("dependencies", {})
+    for dependency in ["pptxgenjs", "sharp", "pdfkit"]:
+        if dependency not in dependencies:
+            fail(f"package.json dependency '{dependency}' is missing")
+
+    scripts = package_data.get("scripts", {})
+    for script_name in ["validate", "check", "check:full"]:
+        if script_name not in scripts:
+            fail(f"package.json script '{script_name}' is missing")
+
     print("Skill repository validation passed.")
 
 
@@ -94,4 +118,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
