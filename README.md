@@ -42,6 +42,54 @@ C:\Program Files\LibreOffice\program\soffice.exe
 
 If your path differs, copy `config.example.json` to `config.local.json` in your local skill folder and adjust the path. Keep `config.local.json` out of version control.
 
+## Tooling Setup
+
+For normal use, install these required tools:
+
+- LibreOffice, used to render PPTX files into validated PDFs.
+- Node.js, used to run generated reconstruction scripts.
+- PptxGenJS, used by default to generate editable PowerPoint files.
+
+On Windows, a minimal setup is:
+
+```powershell
+winget install -e --id TheDocumentFoundation.LibreOffice
+winget install -e --id OpenJS.NodeJS.LTS
+npm install pptxgenjs
+```
+
+For full render validation and image comparison, install these recommended tools and packages:
+
+- Poppler `pdftoppm`, used to convert LibreOffice-rendered PDFs into PNGs.
+- `sharp`, used for image crops, PNG generation, comparison images, and diff images.
+- `pdfkit`, used when a script-preview PDF is useful.
+
+Install the Node packages with:
+
+```powershell
+npm install pptxgenjs sharp pdfkit
+```
+
+If semantic icon replacement mode is used, additional local icon packages may be installed:
+
+```powershell
+npm install lucide-static
+npm install @iconify-json/material-symbols
+npm install @iconify-json/lucide
+npm install @iconify-json/heroicons
+```
+
+Check the local environment with:
+
+```powershell
+node --version
+npm --version
+& "C:\Program Files\LibreOffice\program\soffice.exe" --version
+pdftoppm -h
+```
+
+If `pdftoppm` is unavailable, the skill can still generate PPTX and LibreOffice PDF outputs, but it cannot complete the preferred LibreOffice-rendered PNG comparison workflow until a PDF-to-PNG renderer is available.
+
 ## Installation
 
 Clone this repository:
